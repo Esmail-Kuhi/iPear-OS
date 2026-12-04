@@ -70,7 +70,9 @@ fun GlassPanel(modifier: Modifier = Modifier, radius: Float = 28f, tint: Float =
     val renderer = remember(context) { GlassRenderer(context) }
     var coordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
     var placedPosition by remember { mutableStateOf(Offset.Zero) }
-    // API 31/32 devices use the cached frost path and restrained motion; API 33+ can use AGSL glass.\n    val motionFactor = if (Build.VERSION.SDK_INT >= 33 && !glass.appearance.reducedEffects) 1f else .45f\n    val shape = RoundedCornerShape(visualRadius.dp)
+    // API 31/32 devices use the cached frost path and restrained motion; API 33+ can use AGSL glass.
+    val motionFactor = if (Build.VERSION.SDK_INT >= 33 && !glass.appearance.reducedEffects) 1f else .45f
+    val shape = RoundedCornerShape(visualRadius.dp)
     Box(modifier.then(gesture).shadow(if (classic) 3.dp else 6.dp, shape, clip = false,
         ambientColor = Color.Black.copy(alpha = if (classic) .08f else .10f), spotColor = Color.Black.copy(alpha = if (classic) .10f else .12f)).graphicsLayer {
         scaleX = 1f + light.value * motionFactor * if (classic) .003f else .008f; scaleY = scaleX
