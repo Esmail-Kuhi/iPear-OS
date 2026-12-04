@@ -1,5 +1,6 @@
 package dev.vitreo.launcher.ui
 
+import android.os.Build
 import androidx.compose.foundation.Canvas
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
@@ -69,12 +70,12 @@ fun GlassPanel(modifier: Modifier = Modifier, radius: Float = 28f, tint: Float =
     val renderer = remember(context) { GlassRenderer(context) }
     var coordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
     var placedPosition by remember { mutableStateOf(Offset.Zero) }
-    val shape = RoundedCornerShape(visualRadius.dp)
+    // API 31/32 devices use the cached frost path and restrained motion; API 33+ can use AGSL glass.\n    val motionFactor = if (Build.VERSION.SDK_INT >= 33 && !glass.appearance.reducedEffects) 1f else .45f\n    val shape = RoundedCornerShape(visualRadius.dp)
     Box(modifier.then(gesture).shadow(if (classic) 3.dp else 6.dp, shape, clip = false,
         ambientColor = Color.Black.copy(alpha = if (classic) .08f else .10f), spotColor = Color.Black.copy(alpha = if (classic) .10f else .12f)).graphicsLayer {
-        scaleX = 1f + light.value * if (classic) .003f else .008f; scaleY = scaleX
-        rotationX = if (classic) 0f else (touch.y - .5f) * light.value * -2.5f
-        rotationY = if (classic) 0f else (touch.x - .5f) * light.value * 2.5f
+        scaleX = 1f + light.value * motionFactor * if (classic) .003f else .008f; scaleY = scaleX
+        rotationX = if (classic) 0f else (touch.y - .5f) * light.value * motionFactor * -2.5f
+        rotationY = if (classic) 0f else (touch.x - .5f) * light.value * motionFactor * 2.5f
         cameraDistance = 16 * density
     }.clip(shape)) {
         Canvas(Modifier.matchParentSize().onGloballyPositioned {
