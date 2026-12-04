@@ -1,4 +1,4 @@
-# Build Vitreo
+# Build iPear OS
 
 [Documentation](docs/README.md) · [Testing](docs/development/TESTING.md) · [Releasing](docs/development/RELEASING.md)
 
@@ -34,9 +34,9 @@ Use Android Studio or the same commands from a configured shell. On Windows,
 
 | Variant | App ID | Purpose |
 | --- | --- | --- |
-| Release | dev.vitreo.launcher | Signed production APK; requires the private signing configuration |
-| Preview | dev.vitreo.launcher.preview | Optimized, non-debuggable test build with a development signature |
-| Debug | dev.vitreo.launcher.debug | Development and instrumentation |
+| Release | ir.zelixteam.ipearos | Signed production APK; requires the private signing configuration |
+| Preview | ir.zelixteam.ipearos.preview | Optimized, non-debuggable test build with a development signature |
+| Debug | ir.zelixteam.ipearos.debug | Development and instrumentation |
 
 Release and Preview are separate installations. For stable key continuity,
 required signing variables and migrating a test layout, see [Signing](docs/development/SIGNING.md).
