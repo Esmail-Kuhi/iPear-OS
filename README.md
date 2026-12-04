@@ -1,6 +1,6 @@
-# Vitreo Launcher
+# iPear OS
 
-An Android launcher with iOS-inspired glass, an iOS 16 Classic style and a
+An Android launcher with iPhone-inspired glass, an iOS 16 Classic style and a
 Cyberpunk HUD. Android 12+, English interface, no accounts, ads or analytics.
 Google Play services, root and accessibility services are not required.
 
@@ -35,7 +35,7 @@ Real captures of the signed release. [Full gallery and capture details](docs/scr
 
 ## Get started
 
-1. Install the APK from **Releases**, then select **Vitreo** as Android's default
+1. Install the APK from **Releases**, then select **iPear OS** as Android's default
    Home app. Keep the system launcher installed.
 2. Swipe right to **Today**, then tap the gear for **Settings**. Choose
    **Themes & Icons** to change the look.
@@ -46,7 +46,7 @@ Updates preserve the app identity and signing key. Use **Settings → Software
 Update**, or install a newer release APK over the current one. Debug and Preview
 are separate development apps.
 
-Vitreo customizes its own surfaces. Android retains Recents, system gestures and
+iPear OS customizes its own surfaces. Android retains Recents, system gestures and
 secure authentication; the optional status bar does not replace SystemUI globally.
 Pixel / GrapheneOS setup and limits are covered in the [lock screen guide](docs/guide/LOCK_SCREEN.md).
 
@@ -67,5 +67,5 @@ notification access and overlays are described in [Privacy](PRIVACY.md).
 See [Security](SECURITY.md) for reporting guidance.
 
 MIT licensed. Artwork, fonts and adapted material retain their own licenses:
-[credits and third-party notices](THIRD_PARTY_NOTICES.md). Vitreo is independent
+[credits and third-party notices](THIRD_PARTY_NOTICES.md). iPear OS is independent
 of Apple, GrapheneOS and CD PROJEKT RED.

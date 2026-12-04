@@ -29,7 +29,7 @@ def main() -> None:
     if len(candidates) != 1:
         raise RuntimeError(f"Expected exactly one {args.mode} APK, found {len(candidates)}.")
     apk = candidates[0]
-    expected_id = "dev.vitreo.launcher" + (".preview" if args.mode == "preview" else "")
+    expected_id = "ir.zelixteam.ipearos" + (".preview" if args.mode == "preview" else "")
     badging = command(str(tools / "aapt"), "dump", "badging", str(apk))
     match = re.search(r"package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'", badging)
     if not match or match.groups() != (expected_id, str(code), version):
@@ -69,10 +69,10 @@ def main() -> None:
     output.mkdir(exist_ok=True)
     if any(output.iterdir()):
         raise RuntimeError("dist is not empty; refusing to include stale release assets.")
-    name = f"vitreo-{version}-{args.mode}.apk"
+    name = f"ipear-os-{version}-{args.mode}.apk"
     shutil.copy2(apk, output / name)
     (output / "signing-certificate.txt").write_text(certificate)
-    info = {"app": "Vitreo", "versionName": version, "versionCode": code, "applicationId": expected_id,
+    info = {"app": "iPear OS", "versionName": version, "versionCode": code, "applicationId": expected_id,
         "buildType": args.mode, "commit": revision, "builtAtUtc": datetime.now(timezone.utc).isoformat(),
         "minSdk": 31, "targetSdk": 35, "apk": name, "apkSize": apk.stat().st_size, "apkSha256": hashlib.sha256(apk.read_bytes()).hexdigest(),
         "signingCertificateSha256": fingerprint.group(1).lower(), "requestedPermissions": requested,

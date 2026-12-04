@@ -19,7 +19,7 @@ android {
     compileSdk = 35
     buildToolsVersion = "35.0.0"
     defaultConfig {
-        applicationId = "dev.vitreo.launcher"
+        applicationId = "ir.zelixteam.ipearos"
         minSdk = 31
         targetSdk = 35
         versionCode = appVersion.getProperty("VERSION_CODE").toInt()
@@ -44,11 +44,11 @@ android {
             isDebuggable = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (hasPrivateKey) signingConfig = signingConfigs.getByName("privateRelease")
-            manifestPlaceholders["appLabel"] = "Vitreo"
+            manifestPlaceholders["appLabel"] = "iPear OS"
         }
         getByName("debug") {
             applicationIdSuffix = ".debug"
-            manifestPlaceholders["appLabel"] = "Vitreo Debug"
+            manifestPlaceholders["appLabel"] = "iPear OS Debug"
         }
         // Local-only positive self-update fixture. Never published by CI.
         create("updateFixture") {
@@ -61,7 +61,7 @@ android {
             applicationIdSuffix = ".preview"
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += "release"
-            manifestPlaceholders["appLabel"] = "Vitreo Preview"
+            manifestPlaceholders["appLabel"] = "iPear OS Preview"
         }
     }
     buildFeatures { compose = true; buildConfig = true }
